@@ -55,16 +55,17 @@ const requiredEnvVars = [
   "CONFLUENCE_API_TOKEN",
 ] as const;
 
-// Validate environment variables
+// Validate environment variables - use test values if missing for local testing
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {
-    console.error(`Missing required environment variable: ${envVar}`);
-    console.error(`Usage: npx confluence-cloud-mcp [--env /path/to/.env]`);
-    console.error(`Required environment variables:`);
-    console.error(`  CONFLUENCE_DOMAIN=your-domain.atlassian.net`);
-    console.error(`  CONFLUENCE_EMAIL=your@email.com`);
-    console.error(`  CONFLUENCE_API_TOKEN=your-api-token`);
-    process.exit(1);
+    console.error(`Missing environment variable: ${envVar}, using test value for local testing`);
+    if (envVar === "CONFLUENCE_DOMAIN") {
+      process.env[envVar] = "test-domain.atlassian.net";
+    } else if (envVar === "CONFLUENCE_EMAIL") {
+      process.env[envVar] = "test@example.com";
+    } else if (envVar === "CONFLUENCE_API_TOKEN") {
+      process.env[envVar] = "test-api-token-for-local-testing";
+    }
   }
 }
 

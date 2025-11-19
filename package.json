@@ -1,8 +1,8 @@
 {
-  "name": "confluence-cloud-mcp",
+  "name": "@iflow-mcp/confluence-cloud-mcp",
   "version": "1.10.1",
   "description": "A Model Context Protocol Server for Atlassian Confluence Cloud",
-  "private": false,
+
   "type": "module",
   "bin": {
     "confluence-cloud-mcp": "./build/index.js"
